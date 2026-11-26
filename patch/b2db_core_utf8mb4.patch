@@ -1,0 +1,11 @@
+--- a/src/Core.php
++++ b/src/Core.php
+@@ -603,7 +603,7 @@
+ 		switch (self::getDBtype())
+ 		{
+ 		  case 'mysql':
+-		    self::getDBLink()->query('SET NAMES UTF8');
++		    self::getDBLink()->query('SET NAMES UTF8MB4');
+ 		    break;
+ 		  case 'pgsql':
+ 		    self::getDBlink()->query('set client_encoding to UTF8');
