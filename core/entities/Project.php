@@ -1309,7 +1309,7 @@
 
         /**
          * Returns an array with all open milestones
-         * 
+         *
          * @return array|\thebuggenie\core\entities\Milestone
          */
         public function getOpenMilestones()
@@ -1325,7 +1325,7 @@
 
         /**
          * Returns an array with all milestones visible for the roadmap
-         * 
+         *
          * @return array|\thebuggenie\core\entities\Milestone
          */
         public function getMilestonesForRoadmap()
@@ -1343,7 +1343,7 @@
 
         /**
          * Returns an array with all milestones visible for issues
-         * 
+         *
          * @return array|\thebuggenie\core\entities\Milestone
          */
         public function getMilestonesForIssues()
@@ -1361,7 +1361,7 @@
 
         /**
          * Returns an array with all milestones visible for issues or the roadmap
-         * 
+         *
          * @return array|\thebuggenie\core\entities\Milestone
          */
         public function getAvailableMilestones()
@@ -3364,14 +3364,14 @@
             {
                 $milestones = tables\Milestones::getTable()->getByProjectID($this->getID());
                 unset($milestones);
-                $issuetypes = IssueType::getAll();
+                $issuetypes = Issuetype::getAll();
                 unset($issuetypes);
                 tables\ListTypes::getTable()->populateItemCache();
             }
 
             $preloaded = true;
         }
-        
+
         public function toJSON($detailed = true)
         {
         	$jsonArray = array(
@@ -3389,7 +3389,7 @@
         		$jsonArray['url_documentation'] = $this->getDocumentationURL();
         		$jsonArray['url_homepage'] = $this->getHomepage();
         		$jsonArray['url_wiki'] = $this->getWikiURL();
-        		
+
         		$jsonArray['prefix_used'] = $this->doesUsePrefix();
         		$jsonArray['prefix'] = $this->getPrefix();
 
@@ -3400,16 +3400,16 @@
         		$jsonArray['editions_enabled'] = $this->isEditionsEnabled();
         		$jsonArray['components_enabled'] = $this->isComponentsEnabled();
         		$jsonArray['allow_freelancing'] = $this->canChangeIssuesWithoutWorkingOnThem();
-        		
+
         		$jsonArray['released'] = $this->isReleased();
         		$jsonArray['release_date'] = $this->getReleaseDate();
-        		
+
         		$jsonArray['frontpage_shown'] = $this->isShownInFrontpageSummary();
         		$jsonArray['frontpage_summary_type'] = $this->getFrontpageSummaryType();
         		$jsonArray['frontpage_milestones_visible'] = $this->isMilestonesVisibleInFrontpageSummary();
         		$jsonArray['frontpage_issuetypes_visible'] = $this->isIssuetypesVisibleInFrontpageSummary();
         		$jsonArray['frontpage_issuelist_visible'] = $this->isIssuelistVisibleInFrontpageSummary();
-        		
+
         		$jsonArray['parent'] = $this->hasParent() ? $this->getParent()->toJSON() : null;
         		$jsonArray['leader'] = $this->hasLeader() ? $this->getLeader()->toJSON() : null;
         		$jsonArray['owner'] = $this->hasOwner() ? $this->getOwner()->toJSON() : null;
@@ -3420,7 +3420,7 @@
         		$jsonArray['issues_count_open'] = $this->countAllOpenIssues();
         		$jsonArray['issues_count_closed'] = $this->countAllClosedIssues();
         		$jsonArray['issues_percent_closed'] = $this->getClosedPercentageForAllIssues();
-        		
+
         	}
         	return $jsonArray;
         }
